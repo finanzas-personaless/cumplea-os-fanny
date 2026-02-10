@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- MUY IMPORTANTE PARA MÓVIL -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Cumpleaños Fanny</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:"Segoe UI",sans-serif;
+    background:#ffe6ef;
+}
+
+/* PANTALLA REGALO */
+#giftScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#ffe6ef;
+    cursor:pointer;
+}
+
+.gift{
+    font-size:22vw;
+    animation:bounce 1.2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+}
+
+/* ESCENA */
+#scene{
+    display:none;
+    width:100%;
+    height:100vh;
+    position:relative;
+    text-align:center;
+}
+
+/* TITULO RESPONSIVE */
+.title-img{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:75vw;
+    max-width:520px;
+}
+
+/* PASTEL */
+.cake{
+    position:absolute;
+    bottom:22vh;
+    left:50%;
+    transform:translateX(-50%);
+    width:38vw;
+    max-width:260px;
+}
+
+/* AMOR */
+.amor{
+    position:absolute;
+    bottom:4vh;
+    left:50%;
+    transform:translateX(-50%);
+    width:55vw;
+    max-width:400px;
+}
+
+/* GATOS */
+.cat{
+    position:absolute;
+    bottom:2vh;
+    width:28vw;
+    max-width:360px;
+}
+
+/* LLAMAS */
+.flame{
+    position:absolute;
+    width:12px;
+    height:18px;
+    background:orange;
+    border-radius:50%;
+    animation:flicker .15s infinite alternate;
+    box-shadow:0 0 10px orange;
+}
+
+@keyframes flicker{
+    from{opacity:1; transform:scale(1)}
+    to{opacity:.4; transform:scale(0.8)}
+}
+
+/* GLOBOS */
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:40px;
+    height:55px;
+    border-radius:50%;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    to{ transform:translateY(-120vh); }
+}
+
+/* CONFETI */
+.confetti{
+    position:absolute;
+    width:7px;
+    height:7px;
+    animation:confettiFall linear infinite;
+}
+
+@keyframes confettiFall{
+    to{ transform:translateY(120vh) rotate(360deg); }
+}
+
+/* AJUSTES EXTRA SOLO PARA MÓVIL */
+@media (max-width:600px){
+
+    .title-img{
+        width:90vw;
+    }
+
+    .cake{
+        width:55vw;
+        bottom:24vh;
+    }
+
+    .amor{
+        width:70vw;
+    }
+
+    .cat{
+        width:35vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<div id="giftScreen" onclick="startParty()">
+    <div class="gift">🎁</div>
+</div>
+
+<div id="scene">
+
+    <img src="titulo.png" class="title-img">
+
+    <img src="pastel.png" class="cake" id="cake">
+
+    <img src="amor.png" class="amor">
+
+    <div class="flame" id="flame1"></div>
+    <div class="flame" id="flame2"></div>
+
+    <img src="gato1.png" class="cat" style="left:3%">
+    <img src="gato2.png" class="cat" style="right:3%">
+
+</div>
+
+<script>
+const musica=document.getElementById("musica");
+const scene=document.getElementById("scene");
+const gift=document.getElementById("giftScreen");
+
+function startParty(){
+    gift.style.display="none";
+    scene.style.display="block";
+    musica.play();
+
+    createBalloons();
+    createConfetti();
+    setTimeout(positionFlames,100);
+}
+
+/* POSICIÓN DE LLAMAS */
+function positionFlames(){
+    const cake=document.getElementById("cake");
+    const rect=cake.getBoundingClientRect();
+
+    const f1=document.getElementById("flame1");
+    const f2=document.getElementById("flame2");
+
+    f1.style.left=(rect.left+rect.width*0.40)+"px";
+    f1.style.top=(rect.top+rect.height*0.05)+"px";
+
+    f2.style.left=(rect.left+rect.width*0.60)+"px";
+    f2.style.top=(rect.top+rect.height*0.05)+"px";
+}
+
+/* GLOBOS */
+function createBalloons(){
+    const colors=["#ff6b81","#ff9ff3","#feca57","#48dbfb","#1dd1a1"];
+
+    setInterval(()=>{
+        const b=document.createElement("div");
+        b.className="balloon";
+        b.style.left=Math.random()*100+"%";
+        b.style.background=colors[Math.floor(Math.random()*colors.length)];
+        b.style.animationDuration=6+Math.random()*5+"s";
+        scene.appendChild(b);
+
+        setTimeout(()=>b.remove(),11000);
+    },500);
+}
+
+/* CONFETI */
+function createConfetti(){
+    const colors=["red","pink","gold","purple","blue"];
+
+    setInterval(()=>{
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"%";
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration=3+Math.random()*3+"s";
+        scene.appendChild(c);
+
+        setTimeout(()=>c.remove(),6000);
+    },80);
+}
+</script>
+
+</body>
+</html>
